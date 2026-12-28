@@ -80,7 +80,7 @@ export default function Contact() {
                         <div>
                             <p className="text-muted-foreground mb-2 text-sm">breaking things to make them stronger</p>
                             <p className="text-[10vw] md:text-[8vw] leading-none font-bold tracking-tighter text-white flex overflow-hidden py-4">
-                                {"Handika".split("").map((letter, index) => (
+                                {"rm -h".split("").map((letter, index) => (
                                     <motion.span
                                         key={index}
                                         initial={{ y: 0 }}
@@ -103,7 +103,7 @@ export default function Contact() {
                                         duration: 2.5,
                                         ease: "easeInOut",
                                         repeat: Infinity,
-                                        delay: 7 * 0.12,
+                                        delay: 4 * 0.12,
                                     }}
                                     className="inline-block text-primary"
                                 >

@@ -95,7 +95,7 @@ export default function Blog() {
                 }
 
                 // Fetch from API
-                const rssUrl = process.env.NEXT_PUBLIC_MEDIUM_RSS_URL || "https://medium.com/feed/@fxrhanansari";
+                const rssUrl = process.env.NEXT_PUBLIC_MEDIUM_RSS_URL || "https://medium.com/feed/@darahbiru";
                 const apiUrl = process.env.NEXT_PUBLIC_RSS_API_URL || "https://api.rss2json.com/v1/api.json";
 
                 const res = await fetch(`${apiUrl}?rss_url=${encodeURIComponent(rssUrl)}`);
@@ -186,11 +186,11 @@ export default function Blog() {
                     <div>
                         <h2 className="text-3xl md:text-5xl font-bold mb-4">Latest Thoughts</h2>
                         <p className="text-muted-foreground max-w-md">
-                            Insights and articles on cybersecurity, technology, and my learning journey.
+                            Insights and write-ups on penetration testing, vulnerability research, and offensive security.
                         </p>
                     </div>
                     <Link
-                        href={process.env.NEXT_PUBLIC_MEDIUM_URL || "https://fxrhanansari.medium.com/"}
+                        href={process.env.NEXT_PUBLIC_MEDIUM_URL || "https://medium.com/@darahbiru"}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="hidden md:flex items-center gap-2 text-muted-foreground hover:text-white transition-colors"
@@ -222,7 +222,7 @@ export default function Blog() {
                         <p className="text-sm text-muted-foreground">
                             Visit my{" "}
                             <Link
-                                href={process.env.NEXT_PUBLIC_MEDIUM_URL || "https://fxrhanansari.medium.com/"}
+                                href={process.env.NEXT_PUBLIC_MEDIUM_URL || "https://medium.com/@darahbiru"}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="text-primary hover:underline"
@@ -307,7 +307,7 @@ export default function Blog() {
 
                         <div className="mt-8 md:hidden flex justify-center">
                             <Link
-                                href={process.env.NEXT_PUBLIC_MEDIUM_URL || "https://fxrhanansari.medium.com/"}
+                                href={process.env.NEXT_PUBLIC_MEDIUM_URL || "https://medium.com/@darahbiru"}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-2 text-muted-foreground hover:text-white transition-colors min-h-[44px] touch-manipulation"

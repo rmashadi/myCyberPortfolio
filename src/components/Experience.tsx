@@ -5,35 +5,12 @@ import { Briefcase } from "lucide-react";
 
 const experiences = [
     {
-        company: "RECRUIT CRM",
-        role: "Senior Associate – Automations",
-        period: "April 2026 – Present",
-        location: "Remote, Ahmedabad",
-        logo: "/recruit_crm_logo.png"
+        company: "PERURI",
+        role: "Penetration Tester",
+        period: "Present",
+        location: "Jakarta, Indonesia",
+        logo: "",
     },
-    {
-        company: "RAPIDOPS INC.",
-        role: "CS Associate",
-        period: "January 2024 – March 2026",
-        location: "Ahmedabad, Gujarat",
-        logo: "/rapidops_logo.png"
-    },
-    {
-        company: "EF EDUCATION FIRST",
-        role: "Cyber Security Analyst",
-        period: "July 2022 – December 2023",
-        location: "Zurich, Switzerland",
-        logo: "/ef_logo.png",
-        transparentBg: true
-    },
-    {
-        company: "EF EDUCATION FIRST",
-        role: "Cyber Security Intern",
-        period: "May 2022 – June 2022",
-        location: "London, UK",
-        logo: "/ef_logo.png",
-        transparentBg: true
-    }
 ];
 
 export default function Experience() {
@@ -51,7 +28,7 @@ export default function Experience() {
                         Experience
                     </h2>
                     <p className="text-muted-foreground max-w-md">
-                        A timeline of my professional growth and contributions in the cybersecurity landscape.
+                        My professional journey in the cybersecurity landscape.
                     </p>
                 </motion.div>
 
@@ -95,14 +72,19 @@ export default function Experience() {
                                     <div className="flex flex-col gap-4">
                                         {/* Top row: Logo + Role/Company */}
                                         <div className="flex items-start gap-3 md:gap-4">
-                                            <div className={`w-10 h-10 md:w-12 md:h-12 rounded-full p-1 flex items-center justify-center overflow-hidden shrink-0 ${exp.transparentBg ? '' : 'bg-white'
-                                                }`}>
-                                                <img
-                                                    src={exp.logo}
-                                                    alt={`${exp.company} logo`}
-                                                    className="w-full h-full object-contain"
-                                                />
-                                            </div>
+                                            {exp.logo ? (
+                                                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full p-1 flex items-center justify-center overflow-hidden shrink-0 bg-white">
+                                                    <img
+                                                        src={exp.logo}
+                                                        alt={`${exp.company} logo`}
+                                                        className="w-full h-full object-contain"
+                                                    />
+                                                </div>
+                                            ) : (
+                                                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center overflow-hidden shrink-0 bg-primary/20 text-primary">
+                                                    <Briefcase className="w-5 h-5 md:w-6 md:h-6" />
+                                                </div>
+                                            )}
                                             <div className="flex-1 min-w-0">
                                                 <h3 className="text-lg md:text-2xl font-bold text-white group-hover:text-primary transition-colors leading-tight">
                                                     {exp.role}
@@ -114,7 +96,7 @@ export default function Experience() {
                                         {/* Bottom row: Period + Location */}
                                         <div className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground text-xs md:text-sm pl-0 md:pl-14">
                                             <p className="font-medium">{exp.period}</p>
-                                            <p className="text-white/40">•</p>
+                                            <p className="text-white/40">&bull;</p>
                                             <p>{exp.location}</p>
                                         </div>
                                     </div>

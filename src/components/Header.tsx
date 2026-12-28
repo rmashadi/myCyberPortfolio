@@ -73,7 +73,7 @@ export default function Header() {
             <div className="max-w-7xl mx-auto px-4 md:px-10 flex justify-between items-center">
                 <Link href="#" className="flex items-center gap-2 text-xl font-bold tracking-tighter">
                     <Terminal className="w-6 h-6 text-primary" />
-                    <span>Farhan<span className="text-primary">.</span></span>
+                    <span>Handika<span className="text-primary">.</span></span>
                 </Link>
 
                 {/* Desktop Nav */}

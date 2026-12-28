@@ -16,11 +16,13 @@ export default function Contact() {
                 >
                     <h2 className="text-4xl md:text-6xl font-bold mb-8">
                         Got a project in mind? <br />
-                        Let's talk
+                        Let&apos;s talk
                     </h2>
 
                     <Link
-                        href="mailto:fxrhanansari@gmail.com"
+                        href="https://www.linkedin.com/in/mashan-id/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white rounded-full text-lg font-medium hover:bg-primary/90 transition-colors"
                     >
                         Get in touch
@@ -38,9 +40,9 @@ export default function Contact() {
                 >
                     <div className="flex flex-col md:flex-row justify-between items-end gap-10">
                         <div>
-                            <p className="text-muted-foreground mb-2">your friendly chaos creator</p>
+                            <p className="text-muted-foreground mb-2">breaking things to make them stronger</p>
                             <p className="text-[12vw] leading-none font-bold tracking-tighter text-white flex overflow-hidden py-4">
-                                {"Farhan".split("").map((letter, index) => (
+                                {"Handika".split("").map((letter, index) => (
                                     <motion.span
                                         key={index}
                                         initial={{ y: 0 }}
@@ -61,10 +63,10 @@ export default function Contact() {
                         </div>
 
                         <div className="flex flex-wrap gap-2 md:gap-6 mb-4">
-                            <Link href="https://linkedin.com/in/ansari-farhan" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-white transition-colors py-2 px-3 min-h-[44px] min-w-[44px] flex items-center touch-manipulation">LinkedIn</Link>
-                            <Link href="https://github.com/fxrhan" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-white transition-colors py-2 px-3 min-h-[44px] min-w-[44px] flex items-center touch-manipulation">GitHub</Link>
-                            <Link href="https://x.com/fxrhanansari" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-white transition-colors py-2 px-3 min-h-[44px] min-w-[44px] flex items-center touch-manipulation">X (Twitter)</Link>
-                            <Link href="https://fxrhanansari.medium.com/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-white transition-colors py-2 px-3 min-h-[44px] min-w-[44px] flex items-center touch-manipulation">Medium</Link>
+                            <Link href="https://www.linkedin.com/in/mashan-id/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-white transition-colors py-2 px-3 min-h-[44px] min-w-[44px] flex items-center touch-manipulation">LinkedIn</Link>
+                            <Link href="https://github.com/rmashadi" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-white transition-colors py-2 px-3 min-h-[44px] min-w-[44px] flex items-center touch-manipulation">GitHub</Link>
+                            <Link href="https://x.com/_d4r4hb1rv" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-white transition-colors py-2 px-3 min-h-[44px] min-w-[44px] flex items-center touch-manipulation">X (Twitter)</Link>
+                            <Link href="https://medium.com/@darahbiru" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-white transition-colors py-2 px-3 min-h-[44px] min-w-[44px] flex items-center touch-manipulation">Medium</Link>
                         </div>
                     </div>
                 </motion.div>

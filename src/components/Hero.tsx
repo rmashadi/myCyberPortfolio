@@ -16,19 +16,19 @@ export default function Hero() {
                     transition={{ duration: 0.5 }}
                 >
                     <h2 className="text-sm md:text-base font-medium text-muted-foreground mb-4 tracking-wider uppercase">
-                        Cyber Security Professional
+                        Penetration Tester
                     </h2>
                     <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter leading-[0.9] mb-6">
-                        Farhan <br />
-                        <span className="text-muted-foreground">Ansari</span>
+                        R <br />
+                        <span className="text-muted-foreground">Handika</span>
                     </h1>
                     <p className="text-lg text-muted-foreground max-w-md mb-8 leading-relaxed">
-                        Driven by curiosity and a love for security. I create simple, functional, and secure digital experiences.
+                        Breaking systems to build them stronger. Specialized in penetration testing and offensive security — finding the cracks before attackers do.
                     </p>
 
                     <div className="flex items-center gap-4">
                         <div className="h-[1px] w-12 bg-white/20"></div>
-                        <span className="text-sm text-muted-foreground">Based in India</span>
+                        <span className="text-sm text-muted-foreground">Jakarta / Yogyakarta, Indonesia</span>
                     </div>
                 </motion.div>
 
@@ -39,8 +39,8 @@ export default function Hero() {
                     className="relative h-[400px] md:h-[600px] w-full rounded-2xl overflow-hidden transition-all duration-500"
                 >
                     <Image
-                        src="/hero.webp"
-                        alt="Farhan Ansari - Cyber Security Professional"
+                        src="/hero.png"
+                        alt="R Handika - Penetration Tester"
                         fill
                         className="object-cover"
                         quality={100}
@@ -49,8 +49,6 @@ export default function Hero() {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 </motion.div>
             </div>
-
-            {/* Arrow removed as per request */}
         </section>
     );
 }

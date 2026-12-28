@@ -1,70 +1,63 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaReact, FaPython, FaAws, FaDocker, FaMicrosoft } from "react-icons/fa";
-import { SiNextdotjs, SiTailwindcss, SiSplunk, SiJavascript, SiC, SiGnubash, SiKalilinux, SiWireshark, SiBurpsuite, SiMetasploit } from "react-icons/si";
-import { Shield, Users, MessageSquare, Brain, Zap, Bot, Workflow } from "lucide-react";
+import { FaPython, FaDocker, FaLinux } from "react-icons/fa";
+import { SiGnubash, SiKalilinux, SiWireshark, SiBurpsuite, SiMetasploit, SiOwasp, SiJavascript } from "react-icons/si";
+import { Shield, Users, MessageSquare, Brain, Zap, Smartphone, Globe, Server, Network } from "lucide-react";
 
 const skills = [
     {
-        category: "Security Operations & Tools",
-        icon: <Shield className="w-6 h-6" />,
+        category: "Web Application Pentesting",
+        icon: <Globe className="w-6 h-6" />,
         items: [
-            { name: "Penetration Testing", icon: <SiKalilinux /> },
-            { name: "Splunk", icon: <SiSplunk /> },
-            { name: "Sentinel", icon: <FaMicrosoft /> },
-            { name: "Wireshark", icon: <SiWireshark /> },
             { name: "Burp Suite", icon: <SiBurpsuite /> },
-            { name: "Metasploit", icon: <SiMetasploit /> },
-            { name: "Nmap", icon: <SiKalilinux /> }
+            { name: "OWASP Top 10", icon: <SiOwasp /> },
+            { name: "SQL Injection", icon: <Shield /> },
+            { name: "XSS", icon: <Shield /> },
+            { name: "API Testing", icon: <Server /> },
         ],
         className: "md:col-span-2 bg-indigo-900/20 border-indigo-500/20",
     },
     {
-        category: "Cloud Security & DevOps",
-        icon: <FaAws className="w-6 h-6" />,
+        category: "Mobile Pentesting",
+        icon: <Smartphone className="w-6 h-6" />,
         items: [
-            { name: "Azure", icon: <FaMicrosoft /> },
-            { name: "AWS", icon: <FaAws /> },
-            { name: "Docker", icon: <FaDocker /> },
-            { name: "Cloud Security", icon: <Shield /> }
+            { name: "Android", icon: <Smartphone /> },
+            { name: "iOS", icon: <Smartphone /> },
+            { name: "Frida", icon: <Shield /> },
+            { name: "Objection", icon: <Shield /> },
         ],
-        className: "md:col-span-1 bg-neutral-900/50 border-neutral-800",
+        className: "md:col-span-1 bg-violet-900/20 border-violet-500/20",
     },
     {
-        category: "AI & Automations",
-        icon: <Bot className="w-6 h-6" />,
+        category: "Network & Infrastructure",
+        icon: <Network className="w-6 h-6" />,
         items: [
-            { name: "MCP", icon: <Bot /> },
-            { name: "AI Automations", icon: <Brain /> },
-            { name: "Workflow Automations", icon: <Workflow /> },
-            { name: "CRM Automations", icon: <Zap /> },
-            { name: "Zapier", icon: <Zap /> },
-            { name: "Make.com", icon: <Workflow /> },
-            { name: "n8n", icon: <Bot /> },
-            { name: "Workatoo", icon: <Zap /> },
-            { name: "Recruit CRM", icon: <Users /> }
+            { name: "Nmap", icon: <SiKalilinux /> },
+            { name: "Metasploit", icon: <SiMetasploit /> },
+            { name: "Wireshark", icon: <SiWireshark /> },
+            { name: "Active Directory", icon: <Server /> },
+            { name: "Privilege Escalation", icon: <Shield /> },
         ],
-        className: "md:col-span-3 bg-violet-900/20 border-violet-500/20",
+        className: "md:col-span-2 bg-red-900/20 border-red-500/20",
     },
     {
         category: "Languages & Scripting",
-        icon: <SiJavascript className="w-6 h-6" />,
+        icon: <FaPython className="w-6 h-6" />,
         items: [
             { name: "Python", icon: <FaPython /> },
             { name: "Bash", icon: <SiGnubash /> },
             { name: "JavaScript", icon: <SiJavascript /> },
-            { name: "C", icon: <SiC /> }
         ],
         className: "md:col-span-1 bg-neutral-900/50 border-neutral-800",
     },
     {
-        category: "Front-End",
-        icon: <FaReact className="w-6 h-6" />,
+        category: "Environment & OS",
+        icon: <FaLinux className="w-6 h-6" />,
         items: [
-            { name: "React", icon: <FaReact /> },
-            { name: "Next.js", icon: <SiNextdotjs /> },
-            { name: "Tailwind", icon: <SiTailwindcss /> }
+            { name: "Kali Linux", icon: <SiKalilinux /> },
+            { name: "Docker", icon: <FaDocker /> },
+            { name: "Linux", icon: <FaLinux /> },
         ],
         className: "md:col-span-1 bg-neutral-900/50 border-neutral-800",
     },
@@ -72,10 +65,10 @@ const skills = [
         category: "Soft Skills",
         icon: <Users className="w-6 h-6" />,
         items: [
-            { name: "Communication", icon: <MessageSquare /> },
+            { name: "Report Writing", icon: <MessageSquare /> },
             { name: "Problem Solving", icon: <Brain /> },
-            { name: "Leadership", icon: <Users /> },
-            { name: "Adaptability", icon: <Zap /> }
+            { name: "Communication", icon: <Users /> },
+            { name: "Adaptability", icon: <Zap /> },
         ],
         className: "md:col-span-1 bg-emerald-900/20 border-emerald-500/20",
     },
@@ -93,7 +86,7 @@ export default function Skills() {
                 >
                     <h2 className="text-3xl md:text-5xl font-bold mb-6">Skills that fuel my passion</h2>
                     <p className="text-muted-foreground max-w-md">
-                        My technical arsenal — from offensive and defensive security tools to AI automations, CRM workflows, and modern web development frameworks.
+                        My technical arsenal — from web and mobile penetration testing to network exploitation, scripting, and security tooling.
                     </p>
                 </motion.div>
 

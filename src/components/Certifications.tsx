@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award } from "lucide-react";
+import { Award, Shield } from "lucide-react";
 
 interface Certification {
     name: string;
@@ -13,36 +13,11 @@ interface Certification {
 
 const certifications: Certification[] = [
     {
-        name: "(ISC)² Certified in Cybersecurity",
-        issuer: "(ISC)²",
-        year: "2023",
-        logo: "/isc2_logo.png"
+        name: "eLearnSecurity Mobile Application Penetration Tester (eMAPT)",
+        issuer: "INE Security",
+        year: "",
+        logo: "",
     },
-    {
-        name: "EC Council CICT",
-        issuer: "EC Council",
-        year: "2023",
-        logo: "/eccouncil_logo.png"
-    },
-    {
-        name: "Stanford Web Security Professional",
-        issuer: "Stanford University",
-        year: "2022",
-        logo: "/stanford_logo.png"
-    },
-    {
-        name: "Azure AZ-900",
-        issuer: "Microsoft",
-        year: "2022",
-        logo: "/azure_logo.png",
-        transparentBg: true
-    },
-    {
-        name: "Google Digital Marketing",
-        issuer: "Google",
-        year: "2021",
-        logo: "/google_logo.png"
-    }
 ];
 
 export default function Certifications() {
@@ -60,7 +35,7 @@ export default function Certifications() {
                         Certifications
                     </h2>
                     <p className="text-muted-foreground max-w-md">
-                        Professional credentials that validate my knowledge and dedication to industry standards.
+                        Professional credentials that validate my expertise in offensive security.
                     </p>
                 </motion.div>
 
@@ -74,18 +49,23 @@ export default function Certifications() {
                             transition={{ delay: index * 0.1 }}
                             className="p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 transition-colors flex items-center gap-4"
                         >
-                            <div className={`w-12 h-12 rounded-full p-1 flex items-center justify-center overflow-hidden shrink-0 ${cert.transparentBg ? '' : 'bg-white'}`}>
-                                <img
-                                    src={cert.logo}
-                                    alt={`${cert.issuer} logo`}
-                                    className="w-full h-full object-contain"
-                                />
-                            </div>
+                            {cert.logo ? (
+                                <div className={`w-12 h-12 rounded-full p-1 flex items-center justify-center overflow-hidden shrink-0 ${cert.transparentBg ? '' : 'bg-white'}`}>
+                                    <img
+                                        src={cert.logo}
+                                        alt={`${cert.issuer} logo`}
+                                        className="w-full h-full object-contain"
+                                    />
+                                </div>
+                            ) : (
+                                <div className="w-12 h-12 rounded-full flex items-center justify-center overflow-hidden shrink-0 bg-primary/20 text-primary">
+                                    <Shield className="w-6 h-6" />
+                                </div>
+                            )}
                             <div>
                                 <h3 className="text-xl font-semibold mb-1">{cert.name}</h3>
                                 <div className="flex justify-between text-sm text-muted-foreground">
                                     <span>{cert.issuer}</span>
-                                    {/* <span>{cert.year}</span> */}
                                 </div>
                             </div>
                         </motion.div>

@@ -5,24 +5,24 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
   title: {
-    default: "Farhan in Cyber",
-    template: "%s | Farhan in Cyber"
+    default: "R Handika | Penetration Tester",
+    template: "%s | R Handika"
   },
-  description: "Portfolio of Farhan Ansari - Senior Associate in Automations & Cybersecurity. Specialising in AI Automations, CRM Workflows, Penetration Testing, and Cloud Security.",
-  keywords: ["AI Automations", "CRM Automations", "Zapier", "n8n", "Make.com", "Cyber Security", "Penetration Testing", "Farhan Ansari", "Recruit CRM"],
-  authors: [{ name: "Farhan Ansari" }],
-  creator: "Farhan Ansari",
+  description: "Portfolio of R Handika - Penetration Tester at Peruri. Specialized in Web & Mobile Application Penetration Testing, Vulnerability Research, and Offensive Security.",
+  keywords: ["Penetration Testing", "Offensive Security", "Bug Bounty", "Web Security", "Mobile Security", "eMAPT", "R Handika", "Peruri"],
+  authors: [{ name: "R Handika" }],
+  creator: "R Handika",
   openGraph: {
-    title: "Farhan in Cyber",
-    description: "Portfolio of Farhan Ansari - Senior Associate in Automations & Cybersecurity. Specialising in AI Automations, CRM Workflows, Penetration Testing, and Cloud Security.",
+    title: "R Handika | Penetration Tester",
+    description: "Portfolio of R Handika - Penetration Tester at Peruri. Specialized in Web & Mobile Application Penetration Testing, Vulnerability Research, and Offensive Security.",
     url: "/",
-    siteName: "Farhan in Cyber",
+    siteName: "R Handika | Penetration Tester",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Farhan Ansari - Cyber Security Professional",
+        alt: "R Handika - Penetration Tester",
       },
     ],
     locale: "en_US",
@@ -30,10 +30,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Farhan in Cyber",
-    description: "Portfolio of Farhan Ansari - Senior Associate in Automations & Cybersecurity",
+    title: "R Handika | Penetration Tester",
+    description: "Portfolio of R Handika - Penetration Tester specializing in Offensive Security",
     images: ["/og-image.png"],
-    creator: "@fxrhanansari",
+    creator: "@_d4r4hb1rv",
   },
   robots: {
     index: true,
@@ -67,18 +67,18 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Farhan Ansari",
-    jobTitle: "Senior Associate – Automations",
+    name: "R Handika",
+    jobTitle: "Penetration Tester",
     url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
     sameAs: [
-      "https://github.com/fxrhan",
-      "https://x.com/fxrhanansari",
-      "https://fxrhanansari.medium.com",
-      "https://linkedin.com/in/ansari-farhan",
+      "https://github.com/rmashadi",
+      "https://x.com/_d4r4hb1rv",
+      "https://medium.com/@darahbiru",
+      "https://www.linkedin.com/in/mashan-id/",
     ],
-    description: "Senior Associate in Automations specialising in AI Automations, CRM Workflows, Workflow Automation, and Cybersecurity.",
+    description: "Penetration Tester specializing in Web & Mobile Application Security, Vulnerability Research, and Offensive Security.",
     image: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/og-image.png`,
-    knowsAbout: ["AI Automations", "CRM Automations", "Zapier", "n8n", "Make.com", "Penetration Testing", "Cloud Security", "Splunk", "Azure", "AWS"],
+    knowsAbout: ["Penetration Testing", "Web Application Security", "Mobile Application Security", "Vulnerability Research", "Bug Bounty", "OWASP", "Burp Suite"],
   };
 
   return (

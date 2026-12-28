@@ -17,14 +17,6 @@ export const metadata: Metadata = {
     description: "R Handika — Security Engineer. VAPT, reverse engineering, and adversary simulation for critical infrastructure.",
     url: "/",
     siteName: "R Handika",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "R Handika — Security Engineer",
-      },
-    ],
     locale: "en_US",
     type: "website",
   },
@@ -32,7 +24,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "R Handika | Security Engineer",
     description: "R Handika — Security Engineer",
-    images: ["/og-image.png"],
     creator: "@_d4r4hb1rv",
   },
   robots: {
@@ -77,7 +68,7 @@ export default function RootLayout({
       "https://www.linkedin.com/in/mashan-id/",
     ],
     description: "Security Engineer specializing in VAPT, reverse engineering, and adversary simulation.",
-    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://mashan.my.id'}/og-image.png`,
+    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://mashan.my.id'}/opengraph-image`,
     knowsAbout: ["Penetration Testing", "Web Application Security", "Mobile Application Security", "Vulnerability Research", "Bug Bounty", "OWASP", "Burp Suite"],
   };
 

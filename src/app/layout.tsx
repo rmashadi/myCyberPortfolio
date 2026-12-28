@@ -3,7 +3,7 @@ import { inter } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://mashan.my.id'),
   title: {
     default: "R Handika | Penetration Tester",
     template: "%s | R Handika"
@@ -69,7 +69,7 @@ export default function RootLayout({
     "@type": "Person",
     name: "R Handika",
     jobTitle: "Penetration Tester",
-    url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://mashan.my.id',
     sameAs: [
       "https://github.com/rmashadi",
       "https://x.com/_d4r4hb1rv",
@@ -77,7 +77,7 @@ export default function RootLayout({
       "https://www.linkedin.com/in/mashan-id/",
     ],
     description: "Penetration Tester specializing in Web & Mobile Application Security, Vulnerability Research, and Offensive Security.",
-    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/og-image.png`,
+    image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://mashan.my.id'}/og-image.png`,
     knowsAbout: ["Penetration Testing", "Web Application Security", "Mobile Application Security", "Vulnerability Research", "Bug Bounty", "OWASP", "Burp Suite"],
   };
 

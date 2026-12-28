@@ -5,24 +5,24 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://mashan.my.id'),
   title: {
-    default: "R Handika | Penetration Tester",
+    default: "R Handika | Security Engineer",
     template: "%s | R Handika"
   },
-  description: "Portfolio of R Handika - Penetration Tester at Peruri. Specialized in Web & Mobile Application Penetration Testing, Vulnerability Research, and Offensive Security.",
-  keywords: ["Penetration Testing", "Offensive Security", "Bug Bounty", "Web Security", "Mobile Security", "eMAPT", "R Handika", "Peruri"],
+  description: "R Handika — Security Engineer. VAPT, reverse engineering, and adversary simulation for critical infrastructure.",
+  keywords: ["Security Engineer", "Penetration Testing", "VAPT", "Bug Bounty", "Reverse Engineering", "eMAPT", "R Handika"],
   authors: [{ name: "R Handika" }],
   creator: "R Handika",
   openGraph: {
-    title: "R Handika | Penetration Tester",
-    description: "Portfolio of R Handika - Penetration Tester at Peruri. Specialized in Web & Mobile Application Penetration Testing, Vulnerability Research, and Offensive Security.",
+    title: "R Handika | Security Engineer",
+    description: "R Handika — Security Engineer. VAPT, reverse engineering, and adversary simulation for critical infrastructure.",
     url: "/",
-    siteName: "R Handika | Penetration Tester",
+    siteName: "R Handika",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "R Handika - Penetration Tester",
+        alt: "R Handika — Security Engineer",
       },
     ],
     locale: "en_US",
@@ -30,8 +30,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "R Handika | Penetration Tester",
-    description: "Portfolio of R Handika - Penetration Tester specializing in Offensive Security",
+    title: "R Handika | Security Engineer",
+    description: "R Handika — Security Engineer",
     images: ["/og-image.png"],
     creator: "@_d4r4hb1rv",
   },
@@ -68,7 +68,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "R Handika",
-    jobTitle: "Penetration Tester",
+    jobTitle: "Security Engineer",
     url: process.env.NEXT_PUBLIC_SITE_URL || 'https://mashan.my.id',
     sameAs: [
       "https://github.com/rmashadi",
@@ -76,7 +76,7 @@ export default function RootLayout({
       "https://medium.com/@darahbiru",
       "https://www.linkedin.com/in/mashan-id/",
     ],
-    description: "Penetration Tester specializing in Web & Mobile Application Security, Vulnerability Research, and Offensive Security.",
+    description: "Security Engineer specializing in VAPT, reverse engineering, and adversary simulation.",
     image: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://mashan.my.id'}/og-image.png`,
     knowsAbout: ["Penetration Testing", "Web Application Security", "Mobile Application Security", "Vulnerability Research", "Bug Bounty", "OWASP", "Burp Suite"],
   };

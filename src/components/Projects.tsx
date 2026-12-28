@@ -2,20 +2,40 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Bug } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Bug, Chrome, Globe } from "lucide-react";
 import Link from "next/link";
 import { SWIPE_CONFIDENCE_THRESHOLD, swipePower } from "@/lib/utils";
 
 const projects = [
     {
-        title: "Google AI Studio Security Flaw",
+        title: "Google AI Studio — Security Flaw",
         category: "Bug Bounty",
-        description: "Discovered a strange security flaw in Google AI Studio through collaborative research. Rewarded $1,337 for responsible disclosure.",
+        description: "Collaborative discovery of a security vulnerability in Google AI Studio. $1,337 reward.",
         link: "https://medium.com/@hassanrasyid/a-strange-security-flaw-in-google-ai-studio-worth-1-337-292064c3ddd9",
         color: "from-emerald-500/20 to-teal-500/20",
         accent: "bg-emerald-500",
         icon: <Bug className="w-6 h-6" />,
-        tags: ["Google", "AI Security", "$1,337"],
+        tags: ["Google", "$1,337"],
+    },
+    {
+        title: "Google Chrome VRP",
+        category: "Vulnerability Research",
+        description: "Missing authorization check in an internal browser component. Under triage.",
+        link: "https://www.google.com/about/appsecurity/chrome-rewards/",
+        color: "from-blue-500/20 to-cyan-500/20",
+        accent: "bg-blue-500",
+        icon: <Chrome className="w-6 h-6" />,
+        tags: ["Chromium", "VRP"],
+    },
+    {
+        title: "Multi-Platform Bug Hunting",
+        category: "Independent Research",
+        description: "Active researcher across HackerOne, Bugcrowd, YesWeHack, and Google VRP.",
+        link: "https://medium.com/@darahbiru",
+        color: "from-purple-500/20 to-pink-500/20",
+        accent: "bg-purple-500",
+        icon: <Globe className="w-6 h-6" />,
+        tags: ["HackerOne", "Bugcrowd", "YesWeHack"],
     },
 ];
 
@@ -59,7 +79,7 @@ export default function Projects() {
                         </div>
                         <h2 className="text-3xl md:text-5xl font-bold mb-4">Security Research</h2>
                         <p className="text-muted-foreground max-w-md">
-                            Bug bounties, vulnerability discoveries, and security write-ups.
+                            Some things I found. Some things I reported.
                         </p>
                     </div>
                     <Link
@@ -113,7 +133,7 @@ export default function Projects() {
                 </div>
 
                 {/* Desktop Grid */}
-                <div className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <div className="hidden md:grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
                     {projects.map((project, index) => (
                         <ProjectCard key={index} project={project} index={index} />
                     ))}
@@ -149,12 +169,11 @@ function ProjectCard({ project, index }: ProjectCardProps) {
             className="group"
         >
             <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                <div className={`relative h-[280px] md:h-[320px] w-full rounded-2xl overflow-hidden border border-white/[0.06] group-hover:border-primary/30 transition-all`}>
+                <div className="relative h-[260px] md:h-[280px] w-full rounded-2xl overflow-hidden border border-white/[0.06] group-hover:border-primary/30 transition-all">
                     <div className={`absolute inset-0 bg-gradient-to-br ${project.color}`} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
-                    {/* Top tags */}
-                    <div className="absolute top-5 left-5 flex gap-2">
+                    <div className="absolute top-5 left-5 flex gap-2 flex-wrap">
                         {project.tags.map((tag, i) => (
                             <span key={i} className="text-xs px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-white/10 text-white/80">
                                 {tag}
@@ -162,16 +181,14 @@ function ProjectCard({ project, index }: ProjectCardProps) {
                         ))}
                     </div>
 
-                    {/* Content */}
                     <div className="absolute bottom-6 left-6 right-6 z-10">
-                        <div className={`w-12 h-12 rounded-xl ${project.accent} flex items-center justify-center mb-4 text-white`}>
+                        <div className={`w-10 h-10 rounded-xl ${project.accent} flex items-center justify-center mb-3 text-white`}>
                             {project.icon}
                         </div>
-                        <h3 className="text-xl md:text-2xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
+                        <h3 className="text-lg font-bold mb-1.5 group-hover:text-primary transition-colors">{project.title}</h3>
                         <p className="text-sm text-white/60 line-clamp-2">{project.description}</p>
                     </div>
 
-                    {/* Arrow */}
                     <div className="absolute top-5 right-5 p-2.5 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 group-hover:bg-primary group-hover:border-primary transition-all">
                         <ArrowUpRight className="w-4 h-4" />
                     </div>

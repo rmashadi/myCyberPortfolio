@@ -3,13 +3,13 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
 
 const roles = [
+    "Security Engineer",
     "Penetration Tester",
     "Bug Hunter",
-    "Security Researcher",
-    "Red Teamer",
+    "Reverse Engineer",
 ];
 
 function TypingEffect() {
@@ -74,9 +74,8 @@ export default function Hero() {
                         <TypingEffect />
                     </h2>
 
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-xl mb-10 leading-relaxed">
-                        Breaking systems to build them stronger. Specialized in offensive security
-                        — finding the cracks before attackers do.
+                    <p className="text-lg md:text-xl text-muted-foreground max-w-md mb-10 leading-relaxed">
+                        I break things — so you don&apos;t have to worry about someone else doing it first.
                     </p>
 
                     <div className="flex flex-wrap gap-4 mb-16">
@@ -88,10 +87,13 @@ export default function Hero() {
                             <ArrowUpRight className="w-4 h-4" />
                         </Link>
                         <Link
-                            href="#contact"
+                            href="/cv.pdf"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/20 rounded-full font-medium hover:bg-white/5 transition-colors"
                         >
-                            Get In Touch
+                            Download CV
+                            <Download className="w-4 h-4" />
                         </Link>
                     </div>
 
@@ -101,7 +103,7 @@ export default function Hero() {
                             Available for projects
                         </div>
                         <span className="text-white/20">|</span>
-                        <span>Jakarta / Yogyakarta, Indonesia</span>
+                        <span>Indonesia</span>
                     </div>
                 </motion.div>
             </div>

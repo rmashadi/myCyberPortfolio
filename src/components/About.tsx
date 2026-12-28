@@ -6,23 +6,23 @@ import { Globe, Smartphone, Server, Search } from "lucide-react";
 const specializations = [
     {
         icon: <Globe className="w-6 h-6" />,
-        title: "Web App Pentesting",
-        description: "OWASP Top 10, SQL Injection, XSS, authentication bypass, and business logic flaws.",
+        title: "Web App Security",
+        description: "OWASP-based assessments on critical infrastructure and e-government systems.",
     },
     {
         icon: <Smartphone className="w-6 h-6" />,
-        title: "Mobile Pentesting",
-        description: "Android & iOS security analysis, reverse engineering, runtime manipulation with Frida.",
+        title: "Mobile Security",
+        description: "Android & iOS penetration testing, reverse engineering, and runtime manipulation.",
     },
     {
         icon: <Server className="w-6 h-6" />,
-        title: "API Security",
-        description: "REST & GraphQL testing, broken access control, rate limiting, and injection attacks.",
+        title: "Adversary Simulation",
+        description: "Red team operations and attack simulation for enterprise environments.",
     },
     {
         icon: <Search className="w-6 h-6" />,
-        title: "Vulnerability Research",
-        description: "Bug bounty hunting, responsible disclosure, and collaborative security research.",
+        title: "Bug Bounty",
+        description: "Active researcher on HackerOne, Bugcrowd, YesWeHack, and Google VRP.",
     },
 ];
 
@@ -41,35 +41,34 @@ export default function About() {
                             <span className="text-sm font-medium text-primary tracking-wider uppercase">About</span>
                         </div>
                         <h2 className="text-3xl md:text-5xl font-bold mb-6">
-                            Turning vulnerabilities into <span className="text-primary">lessons</span>
+                            Offensive by <span className="text-primary">nature</span>
                         </h2>
                         <div className="space-y-4 text-muted-foreground leading-relaxed">
                             <p>
-                                I&apos;m a Penetration Tester at Peruri with a passion for breaking things
-                                — ethically. My work revolves around finding security weaknesses in web
-                                applications, mobile apps, and APIs before malicious actors do.
+                                eMAPT-certified Security Engineer with 4+ years breaking into web apps,
+                                mobile apps, and everything in between. Worked across government,
+                                finance, healthcare, and retail sectors.
                             </p>
                             <p>
-                                With an eMAPT certification and hands-on experience in bug bounty programs,
-                                I combine methodical testing with creative thinking to uncover what automated
-                                scanners miss.
+                                When I&apos;m not on an engagement, you&apos;ll find me hunting bugs
+                                on global platforms or reversing something that wasn&apos;t meant to be reversed.
                             </p>
                         </div>
 
                         <div className="flex gap-8 mt-8 pt-8 border-t border-white/10">
                             <div>
-                                <p className="text-3xl font-bold text-primary">eMAPT</p>
+                                <p className="text-3xl font-bold text-primary">4+</p>
+                                <p className="text-sm text-muted-foreground">Years</p>
+                            </div>
+                            <div className="w-[1px] bg-white/10" />
+                            <div>
+                                <p className="text-3xl font-bold text-white">eMAPT</p>
                                 <p className="text-sm text-muted-foreground">Certified</p>
                             </div>
                             <div className="w-[1px] bg-white/10" />
                             <div>
-                                <p className="text-3xl font-bold text-white">$1,337</p>
-                                <p className="text-sm text-muted-foreground">Bug Bounty</p>
-                            </div>
-                            <div className="w-[1px] bg-white/10" />
-                            <div>
-                                <p className="text-3xl font-bold text-white">Peruri</p>
-                                <p className="text-sm text-muted-foreground">Current Role</p>
+                                <p className="text-3xl font-bold text-white">4</p>
+                                <p className="text-sm text-muted-foreground">Platforms</p>
                             </div>
                         </div>
                     </motion.div>

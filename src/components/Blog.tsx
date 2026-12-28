@@ -248,8 +248,10 @@ function BlogCard({ post, index }: { post: BlogPost; index: number }) {
                     {post.thumbnail ? (
                         <Image src={post.thumbnail} alt={post.title} fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     ) : (
-                        <div className="absolute inset-0 bg-zinc-900 flex items-center justify-center">
-                            <BookOpen className="w-10 h-10 text-zinc-700" />
+                        <div className="absolute inset-0 bg-gradient-to-br from-emerald-950/60 via-zinc-900 to-zinc-950 flex items-center justify-center">
+                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+                                <BookOpen className="w-8 h-8 text-primary/40" />
+                            </div>
                         </div>
                     )}
                 </div>

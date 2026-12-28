@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 const roles = [
     "Security Engineer",
@@ -87,13 +87,10 @@ export default function Hero() {
                             <ArrowUpRight className="w-4 h-4" />
                         </Link>
                         <Link
-                            href="/cv.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="#contact"
                             className="inline-flex items-center gap-2 px-7 py-3.5 border border-white/20 rounded-full font-medium hover:bg-white/5 transition-colors"
                         >
-                            Download CV
-                            <Download className="w-4 h-4" />
+                            Get In Touch
                         </Link>
                     </div>
 

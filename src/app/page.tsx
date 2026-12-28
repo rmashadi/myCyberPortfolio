@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
@@ -15,6 +16,9 @@ export default function Home() {
       <main className="min-h-screen bg-black text-white selection:bg-primary/30">
         <Header />
         <Hero />
+        <SectionTransition delay={0.1}>
+          <About />
+        </SectionTransition>
         <SectionTransition delay={0.1}>
           <Skills />
         </SectionTransition>

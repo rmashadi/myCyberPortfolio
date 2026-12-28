@@ -12,7 +12,7 @@ const config: Config = {
                 background: "var(--background)",
                 foreground: "var(--foreground)",
                 primary: {
-                    DEFAULT: "#4F46E5", // Indigo 600
+                    DEFAULT: "#10B981",
                     foreground: "#FFFFFF",
                 },
                 card: {
@@ -21,15 +21,11 @@ const config: Config = {
                 },
                 muted: {
                     DEFAULT: "rgba(255, 255, 255, 0.1)",
-                    foreground: "#A1A1AA", // Zinc 400
+                    foreground: "#A1A1AA",
                 }
             },
             fontFamily: {
                 sans: ["var(--font-inter)", "sans-serif"],
-            },
-            backgroundImage: {
-                'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-                'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
             },
         },
     },

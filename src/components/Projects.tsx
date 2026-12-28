@@ -2,23 +2,22 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence, PanInfo } from "framer-motion";
-import { ArrowUpRight, Github, ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Bug } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { SWIPE_CONFIDENCE_THRESHOLD, swipePower } from "@/lib/utils";
 
 const projects = [
     {
         title: "Google AI Studio Security Flaw",
-        category: "Bug Bounty / Collaboration",
-        description: "Discovered a strange security flaw in Google AI Studio, collaborative research worth $1,337.",
+        category: "Bug Bounty",
+        description: "Discovered a strange security flaw in Google AI Studio through collaborative research. Rewarded $1,337 for responsible disclosure.",
         link: "https://medium.com/@hassanrasyid/a-strange-security-flaw-in-google-ai-studio-worth-1-337-292064c3ddd9",
-        color: "bg-blue-500",
-        image: "",
-        icon: "article",
+        color: "from-emerald-500/20 to-teal-500/20",
+        accent: "bg-emerald-500",
+        icon: <Bug className="w-6 h-6" />,
+        tags: ["Google", "AI Security", "$1,337"],
     },
 ];
-
 
 export default function Projects() {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -34,33 +33,18 @@ export default function Projects() {
 
     const handleDragEnd = (_e: MouseEvent | TouchEvent | PointerEvent, { offset, velocity }: PanInfo) => {
         const swipe = swipePower(offset.x, velocity.x);
-
-        if (swipe < -SWIPE_CONFIDENCE_THRESHOLD) {
-            paginate(1);
-        } else if (swipe > SWIPE_CONFIDENCE_THRESHOLD) {
-            paginate(-1);
-        }
+        if (swipe < -SWIPE_CONFIDENCE_THRESHOLD) paginate(1);
+        else if (swipe > SWIPE_CONFIDENCE_THRESHOLD) paginate(-1);
     };
 
     const variants = {
-        enter: (direction: number) => ({
-            x: direction > 0 ? 200 : -200,
-            opacity: 0
-        }),
-        center: {
-            zIndex: 1,
-            x: 0,
-            opacity: 1
-        },
-        exit: (direction: number) => ({
-            zIndex: 0,
-            x: direction < 0 ? 200 : -200,
-            opacity: 0
-        })
+        enter: (dir: number) => ({ x: dir > 0 ? 200 : -200, opacity: 0 }),
+        center: { zIndex: 1, x: 0, opacity: 1 },
+        exit: (dir: number) => ({ zIndex: 0, x: dir < 0 ? 200 : -200, opacity: 0 }),
     };
 
     return (
-        <section id="projects" className="py-20 px-4 md:px-10 bg-black">
+        <section id="projects" className="py-24 px-4 md:px-10 bg-black">
             <div className="max-w-7xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -69,17 +53,26 @@ export default function Projects() {
                     className="flex justify-between items-end mb-16"
                 >
                     <div>
-                        <h2 className="text-3xl md:text-5xl font-bold mb-4">Impressive Works</h2>
+                        <div className="flex items-center gap-3 mb-4">
+                            <div className="h-[1px] w-8 bg-primary/60" />
+                            <span className="text-sm font-medium text-primary tracking-wider uppercase">Research</span>
+                        </div>
+                        <h2 className="text-3xl md:text-5xl font-bold mb-4">Security Research</h2>
                         <p className="text-muted-foreground max-w-md">
-                            Security research, bug bounties, and write-ups from my offensive security journey.
+                            Bug bounties, vulnerability discoveries, and security write-ups.
                         </p>
                     </div>
-                    <Link href="https://github.com/rmashadi?tab=repositories" target="_blank" rel="noopener noreferrer" className="hidden md:flex items-center gap-2 text-muted-foreground hover:text-white transition-colors">
-                        View all repositories <ArrowUpRight className="w-4 h-4" />
+                    <Link
+                        href="https://medium.com/@darahbiru"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hidden md:flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
+                    >
+                        All write-ups <ArrowUpRight className="w-4 h-4" />
                     </Link>
                 </motion.div>
 
-                {/* Mobile Swipe Carousel */}
+                {/* Mobile Carousel */}
                 <div className="md:hidden relative">
                     <div className="overflow-hidden">
                         <AnimatePresence initial={false} custom={direction} mode="popLayout">
@@ -90,10 +83,7 @@ export default function Projects() {
                                 initial="enter"
                                 animate="center"
                                 exit="exit"
-                                transition={{
-                                    x: { type: "tween", duration: 0.25, ease: "easeOut" },
-                                    opacity: { duration: 0.15 }
-                                }}
+                                transition={{ x: { type: "tween", duration: 0.25, ease: "easeOut" }, opacity: { duration: 0.15 } }}
                                 drag="x"
                                 dragConstraints={{ left: 0, right: 0 }}
                                 dragElastic={1}
@@ -105,37 +95,17 @@ export default function Projects() {
                         </AnimatePresence>
                     </div>
 
-                    {/* Carousel Navigation */}
                     {projects.length > 1 && (
                         <div className="flex justify-center items-center gap-4 mt-6">
-                            <button
-                                onClick={() => paginate(-1)}
-                                disabled={currentIndex === 0}
-                                className="p-3 rounded-full border border-white/10 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation"
-                                aria-label="Previous project"
-                            >
+                            <button onClick={() => paginate(-1)} disabled={currentIndex === 0} className="p-3 rounded-full border border-white/10 disabled:opacity-30 hover:bg-white/5 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Previous">
                                 <ChevronLeft className="w-5 h-5" />
                             </button>
                             <div className="flex gap-2">
                                 {projects.map((_, idx) => (
-                                    <button
-                                        key={idx}
-                                        onClick={() => {
-                                            setDirection(idx > currentIndex ? 1 : -1);
-                                            setCurrentIndex(idx);
-                                        }}
-                                        className={`w-2 h-2 rounded-full transition-colors touch-manipulation ${idx === currentIndex ? "bg-primary" : "bg-white/20"
-                                            }`}
-                                        aria-label={`Go to project ${idx + 1}`}
-                                    />
+                                    <button key={idx} onClick={() => { setDirection(idx > currentIndex ? 1 : -1); setCurrentIndex(idx); }} className={`w-2 h-2 rounded-full transition-colors touch-manipulation ${idx === currentIndex ? "bg-primary" : "bg-white/20"}`} aria-label={`Project ${idx + 1}`} />
                                 ))}
                             </div>
-                            <button
-                                onClick={() => paginate(1)}
-                                disabled={currentIndex === projects.length - 1}
-                                className="p-3 rounded-full border border-white/10 disabled:opacity-30 disabled:cursor-not-allowed hover:bg-white/5 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation"
-                                aria-label="Next project"
-                            >
+                            <button onClick={() => paginate(1)} disabled={currentIndex === projects.length - 1} className="p-3 rounded-full border border-white/10 disabled:opacity-30 hover:bg-white/5 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center touch-manipulation" aria-label="Next">
                                 <ChevronRight className="w-5 h-5" />
                             </button>
                         </div>
@@ -143,18 +113,18 @@ export default function Projects() {
                 </div>
 
                 {/* Desktop Grid */}
-                <div className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                     {projects.map((project, index) => (
                         <ProjectCard key={index} project={project} index={index} />
                     ))}
                 </div>
 
-                <div className="flex justify-center">
+                <div className="flex justify-center mt-8">
                     <Link
                         href="https://medium.com/@darahbiru"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-8 py-3 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all text-white font-medium flex items-center gap-2 min-h-[44px] touch-manipulation"
+                        className="px-8 py-3 rounded-full bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] hover:border-primary/30 transition-all text-white font-medium flex items-center gap-2 min-h-[44px] touch-manipulation"
                     >
                         Read more on Medium <ArrowUpRight className="w-4 h-4" />
                     </Link>
@@ -165,7 +135,7 @@ export default function Projects() {
 }
 
 interface ProjectCardProps {
-    project: typeof projects[0];
+    project: (typeof projects)[0];
     index: number;
 }
 
@@ -176,46 +146,39 @@ function ProjectCard({ project, index }: ProjectCardProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: index * 0.1 }}
-            className="group cursor-pointer"
+            className="group"
         >
             <Link href={project.link} target="_blank" rel="noopener noreferrer">
-                <div className={`relative h-[250px] md:h-[300px] w-full rounded-3xl overflow-hidden mb-6 border border-white/5 group-hover:border-primary/50 transition-colors`}>
-                    {/* Image or Fallback */}
-                    <div className="absolute inset-0">
-                        {project.image ? (
-                            <>
-                                <Image
-                                    src={project.image}
-                                    alt={project.title}
-                                    fill
-                                    className="object-cover opacity-60 group-hover:scale-105 transition-transform duration-500"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-                            </>
-                        ) : (
-                            <div className="absolute inset-0 bg-gradient-to-br from-neutral-900 via-neutral-800 to-neutral-900 flex items-center justify-center">
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
-                            </div>
-                        )}
+                <div className={`relative h-[280px] md:h-[320px] w-full rounded-2xl overflow-hidden border border-white/[0.06] group-hover:border-primary/30 transition-all`}>
+                    <div className={`absolute inset-0 bg-gradient-to-br ${project.color}`} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+
+                    {/* Top tags */}
+                    <div className="absolute top-5 left-5 flex gap-2">
+                        {project.tags.map((tag, i) => (
+                            <span key={i} className="text-xs px-3 py-1 rounded-full bg-black/40 backdrop-blur-sm border border-white/10 text-white/80">
+                                {tag}
+                            </span>
+                        ))}
                     </div>
 
-                    {/* Content overlay */}
+                    {/* Content */}
                     <div className="absolute bottom-6 left-6 right-6 z-10">
-                        <div className={`w-12 h-12 rounded-full ${project.color} flex items-center justify-center mb-4 text-white`}>
-                            {project.icon === "article" ? <FileText className="w-6 h-6" /> : <Github className="w-6 h-6" />}
+                        <div className={`w-12 h-12 rounded-xl ${project.accent} flex items-center justify-center mb-4 text-white`}>
+                            {project.icon}
                         </div>
-                        <p className="text-sm text-white/70 line-clamp-2">{project.description}</p>
+                        <h3 className="text-xl md:text-2xl font-bold mb-2 group-hover:text-primary transition-colors">{project.title}</h3>
+                        <p className="text-sm text-white/60 line-clamp-2">{project.description}</p>
+                    </div>
+
+                    {/* Arrow */}
+                    <div className="absolute top-5 right-5 p-2.5 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 group-hover:bg-primary group-hover:border-primary transition-all">
+                        <ArrowUpRight className="w-4 h-4" />
                     </div>
                 </div>
 
-                <div className="flex justify-between items-start px-2">
-                    <div>
-                        <h3 className="text-2xl font-semibold mb-1 group-hover:text-primary transition-colors">{project.title}</h3>
-                        <p className="text-muted-foreground">{project.category}</p>
-                    </div>
-                    <div className="p-3 rounded-full border border-white/10 group-hover:bg-primary group-hover:border-primary transition-colors">
-                        <ArrowUpRight className="w-5 h-5" />
-                    </div>
+                <div className="mt-3 px-1">
+                    <span className="text-sm text-muted-foreground">{project.category}</span>
                 </div>
             </Link>
         </motion.div>
